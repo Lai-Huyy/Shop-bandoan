@@ -4,6 +4,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Use independent scale so positioned buttons keep their existing transforms. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, .shop-button):not(:disabled, [aria-disabled="true"]):active {
+    scale: 1.025 0.94;
+  }
+}
+
 @layer base {
   :root {
     color-scheme: light;

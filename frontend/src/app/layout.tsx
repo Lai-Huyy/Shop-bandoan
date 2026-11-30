@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 import { AppProviders } from '@/providers/app-providers';
+import { ButtonEffects } from '@/components/ui/button-effects';
 
 export const metadata: Metadata = {
   title: { default: 'NICEGA STORE', template: '%s | NICEGA STORE' },
@@ -16,6 +17,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body>
         <AppProviders>{children}</AppProviders>
+        <ButtonEffects />
       </body>
     </html>
   );
