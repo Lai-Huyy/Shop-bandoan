@@ -189,3 +189,9 @@ authentication, shared states, and route guards centralized; do not create
 parallel Axios clients or duplicate token/refresh logic. Wishlist is not an
 active frontend feature and must not be reintroduced without a separate product
 decision; the existing database table is intentionally retained for now.
+## Website chat
+
+The root layout mounts WebsiteChat once. On https://nicegashop.up.railway.app
+it loads the Nicer widget in guest mode using the public website account ID.
+Other origins and script download failures use StoreChat on the home page.
+Member signing is not enabled. Never put a signing key in browser code.

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 import { AppProviders } from '@/providers/app-providers';
 import { ButtonEffects } from '@/components/ui/button-effects';
+import { WebsiteChat } from '@/features/chatbot/website-chat';
 
 export const metadata: Metadata = {
   title: { default: 'NICEGA STORE', template: '%s | NICEGA STORE' },
@@ -16,7 +17,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <AppProviders>{children}</AppProviders>
+        <AppProviders>
+          {children}
+          <WebsiteChat />
+        </AppProviders>
         <ButtonEffects />
       </body>
     </html>
