@@ -9,6 +9,7 @@ describe('CheckoutsRepository inventory reservation', () => {
     userAddress: { findFirst: jest.fn() },
     product: { findFirst: jest.fn(), updateMany: jest.fn() },
     order: { create: jest.fn() },
+    notification: { create: jest.fn() },
     couponClaim: { findFirst: jest.fn(), updateMany: jest.fn() },
   };
   const prisma = {
@@ -42,7 +43,12 @@ describe('CheckoutsRepository inventory reservation', () => {
       stockQuantity: 2,
       options: [],
     });
-    transaction.order.create.mockResolvedValue({ id: 'order-id' });
+    transaction.order.create.mockResolvedValue({
+      id: 'order-id',
+      userId,
+      status: 'PENDING',
+      orderNumber: 'ORD-1',
+    });
   });
 
   it('reserves available stock before creating a direct-checkout order', async () => {
@@ -53,7 +59,16 @@ describe('CheckoutsRepository inventory reservation', () => {
         kind: 'direct',
         item: { productId, quantity: 2 },
       }),
-    ).resolves.toEqual({ id: 'order-id' });
+    ).resolves.toMatchObject({ id: 'order-id' });
+    expect(transaction.notification.create).toHaveBeenCalledWith({
+      data: {
+        type: 'ORDER_STATUS',
+        title: 'Đã tiếp nhận đơn hàng',
+        content: 'Mã đơn: ORD-1',
+        userId,
+        metadata: { orderId: 'order-id' },
+      },
+    });
 
     expect(transaction.product.updateMany).toHaveBeenCalledWith({
       where: {
@@ -79,6 +94,7 @@ describe('CheckoutsRepository inventory reservation', () => {
       }),
     ).rejects.toThrow('INSUFFICIENT_STOCK');
     expect(transaction.order.create).not.toHaveBeenCalled();
+    expect(transaction.notification.create).not.toHaveBeenCalled();
   });
 
   it('marks the owned coupon claim used inside the checkout transaction', async () => {

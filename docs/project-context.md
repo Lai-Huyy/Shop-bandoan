@@ -2,7 +2,7 @@
 
 ## Purpose and status
 
-Shop-bandoan is a full-stack ecommerce / online food-ordering application. The backend foundation provides authentication, health checks, restaurant discovery and administration, category discovery and administration, and administrator user management. The Next.js frontend foundation provides shared layout, authentication flow, typed API clients, and placeholder feature routes; most commerce workflows remain to be implemented.
+Shop-bandoan is a full-stack ecommerce / online food-ordering application. The admin dashboard uses the order summary and newest orders. Customers can browse restaurants and view their personal inbox. Checkout and successful order transitions insert an ORDER_STATUS notification for the order owner in the same transaction as the status log. No historical notifications are synthesized.
 
 ## Repository layout
 
@@ -38,6 +38,9 @@ Implemented public endpoints:
 | `PATCH` | `/api/v1/admin/users/:id/status` | Update the account status using the existing `ACTIVE`, `SUSPENDED`, or `BANNED` enum (admin only) |
 | `GET` | `/api/v1/health` | Check API, PostgreSQL, and Redis availability |
 | `GET` | `/api/v1/restaurants` | Browse non-deleted restaurants with pagination and search |
+| `GET` | `/api/v1/notifications` | My notifications, newest first, with page metadata and unread count |
+| `PATCH` | `/api/v1/notifications/:id/read` | Mark my notification read; missing or foreign UUID returns 404 |
+| `PATCH` | `/api/v1/notifications/read-all` | Mark only my unread notifications read |
 | `GET` | `/api/v1/restaurants/:id` | View a non-deleted restaurant |
 | `POST` | `/api/v1/restaurants` | Create a restaurant (admin only) |
 | `PATCH` | `/api/v1/restaurants/:id` | Update a restaurant (admin only) |

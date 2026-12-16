@@ -26,6 +26,7 @@ export const primaryNavigation: NavigationItem[] = [
   { href: '/coupons', label: 'Mã giảm giá', icon: Ticket },
   { href: '/orders', label: 'Đơn hàng', icon: ReceiptText },
   { href: '/notifications', label: 'Thông báo', icon: Bell },
+  { href: '/restaurant', label: 'Nhà hàng', icon: Building2 },
   { href: '/profile', label: 'Tài khoản', icon: UserRound },
 ];
 

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { orderNotification } from '../notifications/order-notification';
 import { Injectable } from '@nestjs/common';
 import {
   PaymentMethod,
@@ -133,6 +134,7 @@ export class CheckoutsRepository {
         });
       }
 
+      await tx.notification.create({ data: orderNotification(order) });
       return order;
     });
   }

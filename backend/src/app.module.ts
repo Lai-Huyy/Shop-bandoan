@@ -14,6 +14,7 @@ import { CartsModule } from './modules/carts/carts.module';
 import { CheckoutsModule } from './modules/checkouts/checkouts.module';
 import { CouponsModule } from './modules/coupons/coupons.module';
 import { OrdersModule } from './modules/orders/orders.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { RolesGuard } from './modules/auth/guards/roles.guard';
 import { GlobalExceptionFilter } from './common/filters/global-exception.filter';
@@ -41,6 +42,7 @@ import { AppService } from './app.service';
     CheckoutsModule,
     CouponsModule,
     OrdersModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [

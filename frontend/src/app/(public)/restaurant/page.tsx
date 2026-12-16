@@ -11,10 +11,10 @@ export default function RestaurantPage() {
       <Header />
       <main className="mx-auto w-full max-w-4xl flex-1 p-4 md:p-6">
         <PageHeader
-          title="Restaurant"
-          description="Restaurant discovery uses the public backend API."
+          title="Nhà hàng"
+          description="Tra cứu địa chỉ và thông tin liên hệ."
         />
-        <Suspense fallback={<LoadingState label="Loading restaurant" />}>
+        <Suspense fallback={<LoadingState label="Đang tải nhà hàng" />}>
           <RestaurantDetail />
         </Suspense>
       </main>

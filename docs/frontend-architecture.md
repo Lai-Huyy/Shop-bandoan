@@ -45,7 +45,8 @@ base URL. All successful API calls unwrap the existing envelope:
 The implemented services are limited to documented backend routes:
 
 - `authService`: register, login, refresh, logout, and current user;
-- `restaurantsService`: public list and lookup by UUID;
+- `restaurantsService`: public list and lookup by UUID, admin create/update/soft delete;
+- `notificationsService`: authenticated pages, unread count and read actions scoped to the current user;
 - `healthService`: dependency-health lookup.
 - `adminUsersService`: administrator-only user listing, detail, profile/role
   updates, and account-status updates through `/admin/users`.
@@ -53,8 +54,10 @@ The implemented services are limited to documented backend routes:
 Products, cart, and checkout use typed services backed by the current API.
 Cart selection is local UI state; only selected cart-item IDs are submitted to
 the shared checkout endpoint. A direct purchase sends one product payload to
-that same endpoint and never creates a temporary cart row. Categories, orders,
-and notifications remain placeholders until their backend modules exist.
+that same endpoint and never creates a temporary cart row. The admin overview
+reuses order statistics and lists the five newest orders. The public directory
+and restaurant admin share search and pagination. Notification queries use the
+account ID as a cache key; the API resolves ownership from JWT authentication.
 
 The address book uses the authenticated `/users/addresses` CRUD contract and a
 shared React Query key. Checkout selects one persisted address and sends only
@@ -193,5 +196,6 @@ decision; the existing database table is intentionally retained for now.
 
 The root layout mounts WebsiteChat once. On https://nicegashop.up.railway.app
 it loads the Nicer widget in guest mode using the public website account ID.
-Other origins and script download failures use StoreChat on the home page.
+StoreChat is temporarily disabled. Other origins and widget download failures
+show no chat instead of loading the internal bot.
 Member signing is not enabled. Never put a signing key in browser code.

@@ -13,6 +13,8 @@ export interface Restaurant {
   updatedAt: string;
 }
 
+export type RestaurantInput = Omit<Restaurant, 'id' | 'createdAt' | 'updatedAt'>;
+
 export interface RestaurantListResponse {
   items: Restaurant[];
   meta: PaginationMeta;

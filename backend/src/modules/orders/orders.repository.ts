@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { orderNotification } from '../notifications/order-notification';
 import { OrderStatus, PaymentStatus, Prisma } from '../../../generated/prisma';
 import type { AdminOrdersQueryDto, OrdersQueryDto } from './dto/orders.dto';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
@@ -114,7 +115,12 @@ export class OrdersRepository {
           changedById,
         },
       });
-      return tx.order.findUnique({ where: { id }, include: orderInclude });
+      const order = await tx.order.findUniqueOrThrow({
+        where: { id },
+        include: orderInclude,
+      });
+      await tx.notification.create({ data: orderNotification(order) });
+      return order;
     });
   }
 

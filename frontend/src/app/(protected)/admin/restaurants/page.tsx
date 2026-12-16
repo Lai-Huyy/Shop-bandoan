@@ -1,10 +1,14 @@
-import { FeaturePlaceholder } from '@/components/common/feature-placeholder';
+import { PageHeader } from '@/components/common/page-header';
+import { RestaurantList } from '@/features/restaurants/restaurant-list';
 
 export default function AdminRestaurantsPage() {
   return (
-    <FeaturePlaceholder
-      title="Manage restaurants"
-      description="Restaurant administration endpoints exist, but dedicated management forms are intentionally deferred to the next frontend feature sprint."
-    />
+    <section className="space-y-6">
+      <PageHeader
+        title="Quản lý nhà hàng"
+        description="Cập nhật thông tin liên hệ và tình trạng hoạt động."
+      />
+      <RestaurantList manage />
+    </section>
   );
 }
