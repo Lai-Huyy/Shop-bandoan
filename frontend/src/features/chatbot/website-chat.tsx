@@ -2,8 +2,7 @@
 
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
-
-const storefrontOrigin = 'https://nicegashop.up.railway.app';
+import { getNicerAccountId, storefrontOrigin } from './nicer-config';
 
 export function WebsiteChat() {
   const [enabled, setEnabled] = useState(false);
@@ -12,12 +11,14 @@ export function WebsiteChat() {
     setEnabled(window.location.origin === storefrontOrigin);
   }, []);
 
-  if (!enabled) return null;
+  const nicerAccountId = getNicerAccountId();
+  if (!enabled || !nicerAccountId) return null;
 
   return (
     <Script
       src="https://doiquanai.vn/doiquanai-widget.js"
-      data-website-account-id="4dad8d16-9d90-430b-83f8-56851b60a784"
+      data-website-account-id={nicerAccountId}
+      data-api-base-url="/nicer"
       strategy="afterInteractive"
     />
   );

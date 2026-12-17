@@ -196,6 +196,24 @@ decision; the existing database table is intentionally retained for now.
 
 The root layout mounts WebsiteChat once. On https://nicegashop.up.railway.app
 it loads the Nicer widget in guest mode using the public website account ID.
+Set `NEXT_PUBLIC_DOIQUANAI_ACCOUNT_ID` on Railway's NicegaShop service before
+building. The ID is public in the browser; never use a signing secret here.
+Rebuild after changing it. A missing or invalid UUID disables the widget and
+the relay returns 503 without contacting the provider.
+The widget uses `data-api-base-url="/nicer"` to avoid cross-origin browser
+preflights on chat and uploads. The Next.js route under
+`/nicer/api/v1/chatbot/` forwards only this account's settings, guest chat,
+uploads and visitor conversation operations to the fixed Đội Quân AI API.
+It preserves the storefront origin and visitor credentials, never forwards shop
+cookies or bearer tokens, and disables response caching. Provider access
+controls still apply. Keep the production origin registered with Đội Quân AI.
 StoreChat is temporarily disabled. Other origins and widget download failures
 show no chat instead of loading the internal bot.
 Member signing is not enabled. Never put a signing key in browser code.
+
+From `frontend/`, run the isolated relay tests without sending live messages:
+
+```bash
+npx tsc --skipLibCheck --strict --target es2022 --module commonjs --esModuleInterop --outDir .next/nicer-tests test/nicer.test.ts
+node --test .next/nicer-tests/test/nicer.test.js
+```
